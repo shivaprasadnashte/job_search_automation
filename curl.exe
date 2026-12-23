@@ -1,0 +1,2 @@
+'{"appliedFacets":{},"limit":1,"offset":0,"searchText":""}' | Out-File -Encoding ascii body.json
+curl.exe -s -X POST "https://ms.wd5.myworkdayjobs.com/wday/cxs/ms/External/jobs" -H "Content-Type: application/json" -H "Accept: application/json" --data-binary "@body.json"

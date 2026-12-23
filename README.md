@@ -7,7 +7,7 @@ Type the companies you want. Each day you get:
 
 Apply on day one, not three weeks later.
 
-It runs on your own computer. You don't need an account or to install anything except Python.
+It runs on your own computer. You don't need an account or to install anything except Python 3.8+.
 
 ## 0. Get this folder
 
@@ -18,12 +18,13 @@ On the GitHub page, click the green **Code** button, then **Download ZIP**, and 
 ## 1. Install Python (skip if you have it)
 
 - **Windows:** download it from [python.org/downloads](https://www.python.org/downloads/). In the installer, **tick "Add python.exe to PATH"**.
-- **Mac:** Python is usually already there. If not, download it from [python.org/downloads](https://www.python.org/downloads/).
+- **Mac/Linux:** install Python 3.8 or newer from [python.org/downloads](https://www.python.org/downloads/) if `python3 --version` isn't already 3.8+.
 
 ## 2. Start it
 
 - **Windows:** double-click **`Job Alert (Windows).bat`**
 - **Mac:** double-click **`Job Alert (Mac).command`**. If your Mac blocks it ("unidentified developer" or "can't be opened"), open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. On older macOS, right-click the file and choose **Open** instead. Or skip the file: open Terminal in this folder and type `python3 job_alert.py`.
+- **Linux:** open a terminal in this folder and run `python3 job_alert.py`.
 
 The first time, it asks 7 quick questions:
 
@@ -59,7 +60,7 @@ Some companies, like Microsoft, Meta, Apple, Flipkart and Uber, run job sites th
 
 ## More commands (optional)
 
-On a Mac, type `python3`. On Windows, type `python`. Run these from this folder:
+On Mac/Linux, use `python3`. On Windows, use `py -3` (or `python` if that command works). Run these from this folder:
 
 | Command | What it does |
 |---|---|
@@ -68,13 +69,12 @@ On a Mac, type `python3`. On Windows, type `python`. Run these from this folder:
 | `python3 job_alert.py add Rubrik, Zscaler` | Watch more companies |
 | `python3 job_alert.py find Zepto` | Look up a company that isn't built in |
 | `python3 job_alert.py add Zepto --url <job link>` | Watch it using a job link from its careers site |
-| `python3 job_alert.py remove Rubrik` | Stop watching a company |
 | `python3 job_alert.py setup` | Change your role, experience, cities or college |
 | `python3 job_alert.py setup --role 1 --exp fresher --loc india --college "NIT Trichy" --companies "Google, Amazon" --background yes` | All the setup answers in one line |
 | `python3 job_alert.py uninstall` | Stop the background checks |
 | `python3 job_alert.py test-notify` | Send yourself a test alert |
 
-Use quotes or commas for names with spaces: `search "Goldman Sachs"`.
+On Windows, replace `python3` in these examples with `py -3` (or `python` if available). Use quotes or commas for names with spaces: `search "Goldman Sachs"`.
 
 ## Good to know
 
@@ -89,5 +89,5 @@ Use quotes or commas for names with spaces: `search "Goldman Sachs"`.
 ### For whoever shares this with students
 
 - To add or fix a company, edit `companies.json`. Use `url` for a job-board link, `urls` for several job sites, or `careers` alone for a site that can't be read.
-- Every copy of the script downloads `companies.json` from this GitHub repository once a day (`DIRECTORY_URL` near the top of `job_alert.py`). So when you push a change to `companies.json`, students get it automatically, without downloading again.
+- The script refreshes its company directory from the `DIRECTORY_URL` near the top of `job_alert.py` once a day. That URL currently points to `perryvegehan/job-alert`, so edits to this repository's `companies.json` are **not** automatically picked up by downloaded copies. To distribute this repository's list, change `DIRECTORY_URL` to `https://raw.githubusercontent.com/shivaprasadnashte/job_search_automation/main/companies.json`.
 - Supported job sites: Workday, Greenhouse, Lever, Ashby, SmartRecruiters, Oracle Recruiting, Amazon and Google.
